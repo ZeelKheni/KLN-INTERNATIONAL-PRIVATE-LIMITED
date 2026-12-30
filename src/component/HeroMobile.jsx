@@ -9,40 +9,40 @@ import 'swiper/css/pagination';
 import { useNavigate } from 'react-router-dom';
 
 // Import product images
-import chilli1 from '../assets/chilli1.png';
-import chilli2 from '../assets/chilli2.png';
-import chilli4 from '../assets/chilli4.png';
-import chilli5 from '../assets/chilli2.png';
-import chilli6 from '../assets/chilli1.png';
-import chilli7 from '../assets/chilli1.png';
+import chilli1 from '../assets/chilli1.webp';
+import chilli2 from '../assets/chilli2.webp';
+import chilli4 from '../assets/chilli4.webp';
+import chilli5 from '../assets/chilli2.webp';
+import chilli6 from '../assets/chilli1.webp';
+import chilli7 from '../assets/chilli1.webp';
 
 import garlic1 from '../assets/garlic1.png';
-import garlic2 from '../assets/garlic2.png';
+import garlic2 from '../assets/garlic2.webp';
 import garlic4 from '../assets/garlic4.png';
 import garlic5 from '../assets/garlic4.png';
 import garlic6 from '../assets/garlic1.png';
 import garlic7 from '../assets/garlic1.png';
 
-import moringa1 from '../assets/moringa1.png';
+import moringa1 from '../assets/moringa1.webp';
 import moringa2 from '../assets/moringa2.png';
-import moringa4 from '../assets/moringa3.png';
-import moringa5 from '../assets/moringa1.png';
+import moringa4 from '../assets/moringa3.webp';
+import moringa5 from '../assets/moringa1.webp';
 import moringa6 from '../assets/moringa2.png';
-import moringa7 from '../assets/moringa3.png';
+import moringa7 from '../assets/moringa3.webp';
 
 // Golden Sella
 import goldenSella1 from '../assets/goldenSella1.png';
 import goldenSella2 from '../assets/goldenSella2.png';
-import goldenSella3 from '../assets/goldenSella.png';
-import goldenSella4 from '../assets/goldenSella3.png';
-import goldenSella5 from '../assets/goldenSella4.png';
+import goldenSella3 from '../assets/goldenSella.webp';
+import goldenSella4 from '../assets/goldenSella3.webp';
+import goldenSella5 from '../assets/goldenSella4.webp';
 import goldenSella6 from '../assets/goldenSella1.png';
-import goldenSella7 from '../assets/goldenSella3.png';
+import goldenSella7 from '../assets/goldenSella3.webp';
 
-import main1 from '../assets/main1.png';
-import main2 from '../assets/main2.png';
-import main3 from '../assets/main3.png';
-import main4 from '../assets/goldenSella-main.png';
+import main1 from '../assets/main1.webp';
+import main2 from '../assets/main2.webp';
+import main3 from '../assets/main3.webp';
+import main4 from '../assets/goldenSella-main.webp';
 
 const HeroMobile = () => {
     const navigate = useNavigate();

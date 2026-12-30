@@ -14,34 +14,32 @@ import {
     Droplets
 } from 'lucide-react';
 
-import greenCoconut from '../assets/2.png';
-import brownCoconut from '../assets/brown-coconut.png';
+import photo_mature_coconut from '../assets/photos/mature-coconut.webp';
+import photo_tender_coconut from '../assets/photos/tender-coconut.webp';
 
-import greenCoconutVideo1 from '../assets/Coconut/green_coconut_v1.mp4';
-import greenCoconutVideo2 from '../assets/Coconut/green_coconut_v2.mp4';
-import brownCoconutVideo1 from '../assets/Coconut/brown_coconut_v1.mp4';
-import brownCoconutVideo2 from '../assets/Coconut/brown_coconut_v2.mp4';
 
-import vector21 from "../assets/green-coconut-1.png";
-import vector22 from "../assets/green-coconut-2.png"
-import vectorBrownCoconut1 from "../assets/brown-coconut-1.png";
-import vectorBrownCoconut2 from "../assets/brown-coconut-2.png";
+
+
+import vector21 from "../assets/green-coconut-1.webp";
+import vector22 from "../assets/green-coconut-2.webp"
+import vectorBrownCoconut1 from "../assets/brown-coconut-1.webp";
+import vectorBrownCoconut2 from "../assets/brown-coconut-2.webp";
 
 import bgImage2 from "../assets/green-coconut-bg.png";
-import bgBrownCoconut from "../assets/brown-coconut-bg.png";
+import bgBrownCoconut from "../assets/brown-coconut-bg.webp";
 
 export const CoconutData = [
     {        
         name: "Mature Coconut (Brown Coconut)",
-        image: brownCoconut,
+        image: photo_mature_coconut,
         category: "Coconut",
-        description: "High Oil Content"
+        description: "Mature, brown, husked"
     },
     {        
         name: "Tender Coconut (Green Coconut)",
-        image: greenCoconut,
+        image: photo_tender_coconut,
         category: "Coconut",
-        description: "Refreshing, Hydrating, and Nutrient-Rich"
+        description: "Young and green, for coconut water"
     },
 ];
 
@@ -50,9 +48,7 @@ export const CoconutDetailedData = [
     // 36
     {
         name: "Mature Coconut (Brown Coconut)",
-        img: brownCoconut,
-        "videoLabel": "Watch How It's Made",
-        video: [brownCoconutVideo1, brownCoconutVideo2],
+        img: photo_mature_coconut,
         bgImage: bgBrownCoconut,
         vector1: vectorBrownCoconut1,
         vector2: vectorBrownCoconut2,
@@ -117,9 +113,7 @@ export const CoconutDetailedData = [
     // 2
     {
         name: "Tender Coconut (Green Coconut)",
-        img: greenCoconut,
-        "videoLabel": "Watch How It's Made",
-        video: [greenCoconutVideo1, greenCoconutVideo2],
+        img: photo_tender_coconut,
         bgImage: bgImage2,
         vector1: vector21,
         vector2: vector22,

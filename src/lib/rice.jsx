@@ -9,36 +9,36 @@ import {
     Zap,
 } from 'lucide-react';
 
-import productImg9 from '../assets/1121basmati-steam.png';
-import productImg10 from '../assets/IR64-rice.png';
-import productImg11 from '../assets/golden-sella.png';
+import productImg9 from '../assets/1121basmati-steam.webp';
+import productImg10 from '../assets/IR64-rice.webp';
+import productImg11 from '../assets/golden-sella.webp';
 
-import img9 from '../assets/1121basmati-steam.png';
-import img10 from '../assets/IR64-rice.png';
-import img11 from '../assets/golden-sella.png';
+import img9 from '../assets/1121basmati-steam.webp';
+import img10 from '../assets/IR64-rice.webp';
+import img11 from '../assets/golden-sella.webp';
 
 import bgImageRice from '../assets/golden-sella-bg.png'
 import vectorRice1 from '../assets/goldenSella1.png'
-import vectorRice2 from '../assets/goldenSella3.png'
+import vectorRice2 from '../assets/goldenSella3.webp'
 
 export const RiceData = [
     {        
         name: "1121 Basmati Steam",
         image: img9, // Fixed image reference
         category: "Rice",
-        description: "A premium variety of long-grain aromatic rice, known for its distinctive flavor and aroma."
+        description: "Extra-long basmati, steamed"
     },
     {        
         name: "IR 64 Rice",
         image: img10, // Fixed image reference
         category: "Rice",
-        description: "A popular variety of long-grain rice known for its high yield and good cooking qualities"
+        description: "Long-grain, non-basmati"
     },
     {        
         name: "Golden Sella",
         image: img11, // Fixed image reference
         category: "Rice",
-        description: "A premium variety of long-grain aromatic rice, known for its golden color and distinctive flavor."
+        description: "Parboiled basmati, golden"
     },
 ];
 

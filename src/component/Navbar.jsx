@@ -1,374 +1,66 @@
-import { useState, useEffect } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, ChevronDown } from 'lucide-react';
-import { useLocation, useNavigate } from 'react-router-dom';
-import { endpoints } from '../utils/api';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { lockScroll } from '@/lib/scroll';
+import logo from '../assets/Logo/KLNLogo.webp';
 
-import logo from '../assets/Logo/KLNLogo.png'
+const links = [
+    ['Products', '/products'], ['Our brands', '/brands'], ['About us', '/about-us'], ['Documents', '/brochures-certificates'],
+    ['Contact', '/contact'],
+];
 
 const Navbar = () => {
-  // const color = "#78350F";
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [dropdownOpen, setDropdownOpen] = useState(null);
-  const [mobileDropdowns, setMobileDropdowns] = useState({});
-  const [activeSubmenu, setActiveSubmenu] = useState(null);
-  const [dynamicNavLinks, setDynamicNavLinks] = useState([]);
-  const [loading, setLoading] = useState(true);
+    const [open, setOpen] = useState(false);
+    const [hidden, setHidden] = useState(false);
+    const { pathname } = useLocation();
 
-  const navigate = useNavigate();
-  const location = useLocation();
+    useEffect(() => { setOpen(false); setHidden(false); }, [pathname]);
+    useEffect(() => { lockScroll(open); return () => lockScroll(false); }, [open]);
+    useEffect(() => { // the bar leaves on the way down and returns on the way up
+        let last = window.scrollY;
+        const on = () => { const y = window.scrollY; if (Math.abs(y - last) > 8) { setHidden(y > last && y > 260); last = y; } };
+        window.addEventListener('scroll', on, { passive: true });
+        return () => window.removeEventListener('scroll', on);
+    }, []);
 
-  // Fetch categories with hierarchical structure for navbar
-  useEffect(() => {
-    const fetchHierarchicalCategories = async () => {
-      try {
-        setLoading(true);
-        // Get hierarchical structure - assuming API supports hierarchical=true parameter
-        const response = await endpoints.categories.getAll();
-        const categoriesData = Array.isArray(response) ? response : response.data || [];
-        
-        // Start with the base navigation items
-        const baseNavLinks = [
-          { title: 'Home', href: "/" },
-          { title: 'About Us', href: "/about-us" },
-        ];
-        
-        // Process categories to build product submenu
-        const productSubmenu = [
-          { title: 'All Products', href: "/products" },
-        ];
-        
-        // Create a map to efficiently organize categories by parentId
-        const categoryMap = {};
-        categoriesData.forEach(category => {
-          categoryMap[category._id] = {
-            ...category,
-            subMenu: []
-          };
-        });
-        
-        // Find root categories (parentId is null) and subcategories
-        const rootCategories = [];
-        categoriesData.forEach(category => {
-          if (!category.parentId) {
-            rootCategories.push(categoryMap[category._id]);
-          } else if (categoryMap[category.parentId]) {
-            categoryMap[category.parentId].subMenu.push(categoryMap[category._id]);
-          }
-        });
-        
-        // Convert the hierarchical structure to the format needed for the navbar
-        rootCategories.forEach(rootCategory => {
-          if (rootCategory.subMenu && rootCategory.subMenu.length > 0) {
-            // Category has subcategories
-            const submenuItem = {
-              title: rootCategory.name,
-              subMenu: rootCategory.subMenu.map(subCat => ({
-                title: subCat.name,
-                href: `/products?category=${encodeURIComponent(subCat.name)}`
-              }))
-            };
-            productSubmenu.push(submenuItem);
-          } else {
-            // Category has no subcategories
-            productSubmenu.push({
-              title: rootCategory.name,
-              href: `/products?category=${encodeURIComponent(rootCategory.name)}`
-            });
-          }
-        });
-        
-        // Add products with submenu
-        const productsNav = {
-          title: 'Products',
-          href: "/products", 
-          subMenu: productSubmenu
-        };
-        
-        // Complete the navigation links
-        const completeNavLinks = [
-          ...baseNavLinks,
-          productsNav,
-          { title: 'Brochures & Certificates', href: "/brochures-certificates" },
-          { title: 'Supplier', href: "/supplier" },
-          { title: 'Team', href: "/team" },
-          { title: 'Contact Us', href: "/contact" }
-        ];
-        
-        setDynamicNavLinks(completeNavLinks);
-      } catch (error) {
-        console.error('Error fetching categories for navbar:', error);
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchHierarchicalCategories();
-  }, []);
-
-  // Handle navbar background on scroll
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Prevent body scroll when mobile menu is open
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isMobileMenuOpen]);
-
-  const handleNavigation = (href) => {
-    if (href.startsWith('#')) {
-      // For hash links, scroll to the element
-      const element = document.querySelector(href);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    } else {
-      // For regular routes, use navigate
-      navigate(href);
-    }
-    // Close mobile menu and reset states with a slight delay
-    setTimeout(() => {
-      setIsMobileMenuOpen(false);
-      setDropdownOpen(null);
-      setMobileDropdowns({});
-      setActiveSubmenu(null);
-    }, 100);
-  };
-
-  const toggleMobileDropdown = (itemPath, level) => {
-    if (level === 1) {
-      // For first level menu items
-      setMobileDropdowns(prev => ({
-        ...prev,
-        [itemPath]: !prev[itemPath]
-      }));
-    } else if (level === 2) {
-      // For second level menu items, close other open submenus
-      if (activeSubmenu && activeSubmenu !== itemPath) {
-        setMobileDropdowns(prev => ({
-          ...prev,
-          [activeSubmenu]: false
-        }));
-      }
-      setMobileDropdowns(prev => ({
-        ...prev,
-        [itemPath]: !prev[itemPath]
-      }));
-      setActiveSubmenu(itemPath);
-    }
-  };
-
-  // Fallback to static navigation while categories are loading
-  const navLinks = dynamicNavLinks.length > 0 ? dynamicNavLinks : [
-    { title: 'Home', href: "/" },
-    { title: 'About Us', href: "/about-us" },
-    {
-      title: 'Products', href: "/products", subMenu: [
-        { title: 'All Products', href: "/products" },
-      ]
-    },
-    { title: 'Brochures & Certificates', href: "/brochures-certificates" },
-    { title: 'Supplier', href: "/supplier" },
-    { title: 'Team', href: "/team" },
-    { title: 'Contact Us', href: "/contact" }
-  ];
-
-  const renderSubMenu = (items, level = 0, parentPath = '') => {
-    return items.map((item, index) => {
-      const itemPath = parentPath ? `${parentPath}-${item.title}` : item.title;
-      return (
-        <div key={index}>
-          <motion.div
-            onClick={() => {
-              if (item.subMenu) {
-                toggleMobileDropdown(itemPath, level + 1);
-              } else {
-                handleNavigation(item.href);
-              }
-            }}
-            className={`flex justify-between items-center py-2 px-4 text-[#0c73af] font-medium cursor-pointer rounded-lg hover:bg-[#0c73af] hover:text-white transition-all ${level > 0 ? 'ml-4' : ''}`}
-          >
-            {item.title}
-            {item.subMenu && (
-              <ChevronDown 
-                size={16} 
-                className={`transform transition-transform ${mobileDropdowns[itemPath] ? 'rotate-180' : ''}`} 
-              />
-            )}
-          </motion.div>
-
-          <AnimatePresence mode="wait">
-            {item.subMenu && mobileDropdowns[itemPath] && (
-              <motion.div
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className={`bg-gray-100 rounded-md ${level > 0 ? 'ml-8' : 'ml-6'}`}
-              >
-                {renderSubMenu(item.subMenu, level + 1, itemPath)}
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      );
-    });
-  };
-
-  return (
-    <motion.header
-      className={`fixed z-[999] top-0 left-0 right-0 transition-all duration-300 select-none ${isScrolled ? 'bg-white/95 backdrop-blur-sm shadow-md' : 'bg-transparent'
-        }`}
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ duration: 0.5 }}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-0">
-        <div className="flex justify-between items-center py-3 md:py-4 lg:py-2">
-          {/* Company Logo and Name */}
-          <div
-            className="flex items-center space-x-3 cursor-pointer"
-            onClick={() => navigate('/')}
-          >
-            <motion.img
-              src={logo}
-              alt="KLN International Logo"
-              className="h-10 md:h-12 lg:h-16 w-auto"
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.2 }}
-            />
-
-            <motion.h1
-              className="text-xl lg:text-2xl font-bold font-serif text-[#0c73af] relative select-none"
-              whileHover={{ scale: 1.05 }}
-              transition={{ duration: 0.2 }}
-            >
-              KLN International
-            </motion.h1>
-          </div>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-4 text-base select-none">
-            {navLinks.map((link, index) => {
-              const isActive = link.href === location.pathname;
-              return (
-                <div
-                  key={index}
-                  className="relative group"
-                  onMouseEnter={() => setDropdownOpen(link.title)}
-                  onMouseLeave={() => setDropdownOpen(null)}
-                >
-                  <motion.span
-                    onClick={() => handleNavigation(link.href)}
-                    className={`relative font-medium px-2 py-1 cursor-pointer select-none flex items-center ${isActive ? 'text-[#78350f]' : 'text-[#0c73af]'}`}
-                    transition={{ duration: 0.2 }}
-                  >
-                    {link.title}
-                    {link.subMenu && <ChevronDown size={16} className="ml-1" />}
-                  </motion.span>
-
-                  {/* Multi-level Dropdown */}
-                  <AnimatePresence mode="wait">
-                    {link.subMenu && dropdownOpen === link.title && (
-                      <motion.div
-                        initial={{ opacity: 0, y: 10 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        exit={{ opacity: 0, y: 10 }}
-                        transition={{ duration: 0.2 }}
-                        className="absolute left-0 top-full mt-2 bg-white shadow-md rounded-lg py-2 w-48 z-50"
-                      >
-                        {link.subMenu.map((subItem, subIndex) => (
-                          <div key={subIndex} className="relative group/sub">
-                            <motion.span
-                              onClick={subItem.subMenu ? undefined : () => handleNavigation(subItem.href)}
-                              className="block px-4 py-2 text-gray-700 hover:bg-[#0c73af] hover:text-white cursor-pointer flex justify-between items-center"
-                            >
-                              {subItem.title}
-                              {subItem.subMenu && <ChevronDown size={16} className="ml-1" />}
-                            </motion.span>
-
-                            {subItem.subMenu && (
-                              <div className="absolute left-full top-0 mt-0 ml-1 hidden group-hover/sub:block">
-                                <div className="bg-white shadow-md rounded-lg py-2 w-48">
-                                  {subItem.subMenu.map((nestedItem, nestedIndex) => (
-                                    <motion.span
-                                      key={nestedIndex}
-                                      onClick={() => handleNavigation(nestedItem.href)}
-                                      className="block px-4 py-2 text-gray-700 hover:bg-[#0c73af] hover:text-white cursor-pointer"
-                                    >
-                                      {nestedItem.title}
-                                    </motion.span>
-                                  ))}
-                                </div>
-                              </div>
-                            )}
-                          </div>
+    return (
+        <>
+            <header className="fixed top-3 sm:top-4 inset-x-3 sm:inset-x-6 z-[1000] transition-transform duration-500 focus-within:!translate-y-0" style={{ transform: hidden && !open ? 'translateY(-200%)' : 'none' }}>
+                <div className="max-w-6xl mx-auto h-[62px] pl-3 pr-2 rounded-full bg-[#fff6e4] text-[#21130c] shadow-[0_8px_30px_rgba(0,0,0,.16)] flex items-center justify-between">
+                    <Link to="/" className="flex items-center gap-2.5">
+                        <img src={logo} alt="" className="h-11 w-auto" />
+                        <span className="display text-[1.35rem] text-[#0b5f91]">KLN International</span>
+                    </Link>
+                    <nav className="hidden lg:flex items-center gap-1" aria-label="Main">
+                        {links.map(([title, to], i) => (
+                            <NavLink key={to} to={to} className={({ isActive }) => `relative px-4 h-[46px] grid place-items-center rounded-full font-semibold transition-colors ${i === links.length - 1 ? 'bg-[#0b5f91] text-white hover:bg-[#21130c]' : isActive ? 'bg-[#f3e0b8]' : 'hover:bg-[#f8ebcd]'}`}>{title}</NavLink>
                         ))}
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
+                    </nav>
+                    <button className="lg:hidden w-12 h-12 rounded-full bg-[#0b5f91] grid place-items-center" onClick={() => setOpen(!open)} aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'}>
+                        <span className="relative w-5 h-3.5">
+                            <i className="absolute inset-x-0 h-[2.5px] rounded bg-white transition-all duration-300" style={{ top: open ? 6 : 1, transform: open ? 'rotate(45deg)' : 'none' }} />
+                            <i className="absolute inset-x-0 h-[2.5px] rounded bg-white transition-all duration-300" style={{ top: open ? 6 : 11, transform: open ? 'rotate(-45deg)' : 'none' }} />
+                        </span>
+                    </button>
                 </div>
-              );
-            })}
-          </nav>
-
-          {/* Mobile Menu Button */}
-          <motion.button
-            className="md:hidden relative z-[999] text-[#78350f] p-2 select-none"
-            whileTap={{ scale: 0.95 }}
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle menu"
-          >
-            {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-          </motion.button>
-
-          {/* Mobile Menu Overlay */}
-          <AnimatePresence mode="wait">
-            {isMobileMenuOpen && (
-              <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
-                className="fixed inset-0 bg-black/20 backdrop-blur-sm z-[998] md:hidden select-none"
-                onClick={() => setIsMobileMenuOpen(false)}
-              />
-            )}
-          </AnimatePresence>
-
-          {/* Mobile Menu Content */}
-          <AnimatePresence mode="wait">
-            {isMobileMenuOpen && (
-              <motion.div
-                initial={{ x: '100%' }}
-                animate={{ x: 0 }}
-                exit={{ x: '100%' }}
-                transition={{ type: 'tween', duration: 0.2 }}
-                className="fixed top-0 right-0 h-screen w-full bg-white shadow-xl z-[998] md:hidden select-none overflow-y-auto"
-              >
-                <div className="flex flex-col pt-20 px-6 h-full bg-white select-none">
-                  {renderSubMenu(navLinks)}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </div>
-      </div>
-    </motion.header>
-  );
+            </header>
+            <AnimatePresence>
+                {open && (
+                    <motion.nav
+                        aria-label="Main" className="lg:hidden fixed inset-0 z-[990] bg-[#6b1532] px-7 pt-28 pb-10 flex flex-col justify-center gap-1"
+                        initial={{ clipPath: 'circle(0% at calc(100% - 44px) 44px)' }} animate={{ clipPath: 'circle(150% at calc(100% - 44px) 44px)' }} exit={{ clipPath: 'circle(0% at calc(100% - 44px) 44px)' }}
+                        transition={{ duration: 0.7, ease: [0.7, 0, 0.2, 1] }}
+                    >
+                        {links.map(([title, to], i) => (
+                            <motion.div key={to} initial={{ y: 50, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.18 + i * 0.06, duration: 0.6 }}>
+                                <NavLink to={to} onClick={() => setOpen(false)} className="display block py-3 text-[min(3.1rem,7.4svh)] text-[#ffb000]">{title}</NavLink>
+                            </motion.div>
+                        ))}
+                    </motion.nav>
+                )}
+            </AnimatePresence>
+        </>
+    );
 };
 
 export default Navbar;

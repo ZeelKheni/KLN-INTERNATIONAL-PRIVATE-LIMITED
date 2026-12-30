@@ -9,7 +9,7 @@ import { PrinterScannerData } from '@/lib/printer-scanner-product.jsx';
 
 import loadingAnimation from '../assets/loading-animation.json';
 
-import masterBg from '../assets/master-bg.png';
+import masterBg from '../assets/master-bg.webp';
 
 const PrintersScanners = () => {
     const products = useMemo(() => [...PrinterScannerData], []);

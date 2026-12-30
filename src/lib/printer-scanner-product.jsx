@@ -23,8 +23,8 @@ import {
 } from 'lucide-react';
 
 
-import EinscanPro2XV2 from '../assets/PrinterScanner/Einscan-Pro-2X-V2.jpg'
-import EinscanProHD from '../assets/PrinterScanner/Einscan-Pro-HD.jpg'
+import EinscanPro2XV2 from '../assets/PrinterScanner/Einscan-Pro-2X-V2.webp'
+import EinscanProHD from '../assets/PrinterScanner/Einscan-Pro-HD.webp'
 
 import prathamMini from '../assets/PrinterScanner/pratham-mini.png'
 import prathamDesktop from '../assets/PrinterScanner/pratham-desktop.png'
@@ -33,10 +33,10 @@ import pratham5 from '../assets/PrinterScanner/pratham-5.0.png'
 import pratham6 from '../assets/PrinterScanner/pratham-6.0.png'
 import prathamX from '../assets/PrinterScanner/pratham-x.png'
 
-import EKAHT from '../assets/PrinterScanner/EKAHT.png'
-import EKAXL from '../assets/PrinterScanner/EKAXL.png'
-import EKAXLE from '../assets/PrinterScanner/EKAXLE.png'
-import EKADental from '../assets/PrinterScanner/EKADental.png'
+import EKAHT from '../assets/PrinterScanner/EKAHT.webp'
+import EKAXL from '../assets/PrinterScanner/EKAXL.webp'
+import EKAXLE from '../assets/PrinterScanner/EKAXLE.webp'
+import EKADental from '../assets/PrinterScanner/EKADental.webp'
 
 export const PrinterScannerData = [
     {        

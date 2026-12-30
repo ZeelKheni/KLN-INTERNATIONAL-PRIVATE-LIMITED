@@ -1,449 +1,104 @@
-import React, { useState, useEffect } from 'react';
-import Hero from '../component/Hero';
-import HeroMobile from '../component/HeroMobile';
-import { ShoppingBag, MapPin, Phone, Mail, Clock } from 'lucide-react';
-import BackgroundImage from '@/component/bg';
-import masterBg from '../assets/master-bg.png';
-import { motion } from 'framer-motion';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import { Autoplay } from 'swiper/modules';
-import 'swiper/css';
-import 'swiper/css/effect-coverflow';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import { useNavigate } from 'react-router-dom';
-import Lottie from "lottie-react";
-import loadingAnimation from '../assets/loading-animation.json';
-// import WorldMap from '../component/WorldMap';
-import ManufacturingPartners from '@/component/ManufacturingPartners';
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Helmet } from 'react-helmet-async';
+import { ArrowRight } from 'lucide-react';
+import Hero from '../component/Hero';
+import Amount from '../component/Amount';
+import Journey from '../component/Journey';
+import ProductTile from '@/component/ProductTile';
+import { Headline, Reveal } from '@/component/Reveal';
+import { Pieces, trackMouse } from '@/component/World';
+import { SpicesData } from '@/lib/spices';
+import WhatsappIcon from '@/component/WhatsappIcon';
+import Intro, { introWanted } from '@/component/Intro';
+import { company, whatsappLink } from '@/lib/company';
+import { productPath, worldOf } from '@/lib/worlds';
+import logo from '../assets/Logo/KLNLogo.webp';
 
-import pro1 from '../assets/1.png'
-import pro2 from '../assets/1121basmati-steam.png'
-import pro3 from '../assets/1.png'
-import pro4 from '../assets/Fabrics/Cotton-fabric-1.jpeg'
-import pro5 from '../assets/Fabrics/Cotton-Linen-Fabric-1.jpeg'
-import pro6 from '../assets/Fabrics/Nylon-Fabric-1.jpeg'
-import pro7 from '../assets/brown-coconut.png'
+const featured = ['White Sesame Seeds', 'Chilli Flakes', 'Coriander Seeds', 'Moringa Leaf Powder', 'Groundnut Kernels', 'Oregano', 'Cardamom Powder', 'Ripe Banana Powder'];
 
-import logo from '../assets/Logo/KLNLogo.png'
-
-
-// Add global styles for smooth scrolling and hide scrollbar but keep functionality
-const scrollbarStyles = `
-  <style>
-    html {
-      scroll-behavior: smooth;
-    }
-    
-    body {
-      overflow-y: scroll;
-      -webkit-overflow-scrolling: touch;
-    }
-
-    /* Hide scrollbar for Chrome, Safari and Opera */
-    ::-webkit-scrollbar {
-      display: none;
-    }
-    
-    /* Hide scrollbar for IE, Edge and Firefox */
-    * {
-      -ms-overflow-style: none;  /* IE and Edge */
-      scrollbar-width: none;  /* Firefox */
-    }
-  </style>
-`;
-
-// Insert styles into document head
-document.head.insertAdjacentHTML('beforeend', scrollbarStyles);
-
-const Home = () => {
-    const navigate = useNavigate();
-    const [isMobile, setIsMobile] = useState(false);
-    const [imagesLoaded, setImagesLoaded] = useState(false);
-   
-
-    useEffect(() => {
-        const controller = new AbortController();
-        const signal = controller.signal;
-
-        const loadImages = async () => {
-            const startTime = Date.now();
-            const minLoadTime = 500; // 0.5 seconds minimum loading time
-
-            try {
-                const imageUrls = [pro1, pro2, pro3, pro4, pro5, pro6, pro7];
-                await Promise.all(
-                    imageUrls.map(url => {
-                        return new Promise((resolve, reject) => {
-                            const img = new Image();
-                            img.onload = resolve;
-                            img.onerror = reject;
-                            img.src = url;
-                        });
-                    })
-                );
-
-                if (!signal.aborted) {
-                    const elapsedTime = Date.now() - startTime;
-                    if (elapsedTime < minLoadTime) {
-                        await new Promise(resolve =>
-                            setTimeout(resolve, minLoadTime - elapsedTime)
-                        );
-                    }
-                    setImagesLoaded(true);
-                }
-            } catch (error) {
-                console.error('Error preloading images:', error);
-                if (!signal.aborted) {
-                    const elapsedTime = Date.now() - startTime;
-                    if (elapsedTime < minLoadTime) {
-                        await new Promise(resolve =>
-                            setTimeout(resolve, minLoadTime - elapsedTime)
-                        );
-                    }
-                    setImagesLoaded(true);
-                }
-            }
-        };
-
-        const handleResize = () => {
-            setIsMobile(window.innerWidth < 768);
-        };
-
-        handleResize();
-        window.addEventListener('resize', handleResize);
-        loadImages();
-
-        return () => {
-            window.removeEventListener('resize', handleResize);
-            controller.abort();
-        };
-    }, []);
-
-    if (!imagesLoaded) {
-        return (
-            <div className="h-screen flex items-center justify-center bg-amber-50">
-                <div className="w-48 h-48 lg:w-96 lg:h-96">
-                    <Lottie animationData={loadingAnimation} loop={true} autoplay={true} />
-                </div>
-            </div>
-        );
-    }
-
-    const productPreviews = [
-        {
-            title: "Spices",
-            mainImage: pro1,
-            description: "Our premium spices collection includes garlic powder, chili powder, turmeric powder and more for bold flavors.",
-            path: "Spices"
-        },
-        {
-            title: "Rice",
-            mainImage: pro2,
-            description: "Premium rice varieties including 1121 Basmati Steam, IR 64 Rice, and Golden Sella for perfect meals.",
-            path: "Rice"
-        },
-        {
-            title: "Detergent",
-            mainImage: pro3,
-            description: "High quality detergents including powder and liquid formulations for all your cleaning needs.",
-            path: "Detergent"
-        },
-        {
-            title: "Natural Fabric",
-            mainImage: pro4,
-            description: "Sustainable natural fabrics including cotton, hemp, coir and more for eco-friendly textiles.",
-            path: "Natural+Fabric"
-        },
-        {
-            title: "Blended Fabric",
-            mainImage: pro5,
-            description: "Quality blended fabrics like poly-cotton, cotton-linen, and hemp-cotton for versatile applications.",
-            path: "Blended+Fabric"
-        },
-        {
-            title: "Synthetic Fabric",
-            mainImage: pro6,
-            description: "High-performance synthetic fabrics including polyester, nylon, and spandex for specialized applications.",
-            path: "Synthetic+Fabric"
-        },
-        {
-            title: "Coconut",
-            mainImage: pro7,
-            description: "Our premium mature coconuts are hand-selected at peak ripeness, with rich creamy flesh and high oil content. Each coconut is quality-checked for optimal maturity and flavor. Perfect for coconut milk, oil extraction, or fresh consumption.",
-            path: "Coconut"
-        }
-
-    ];
-
-    const handleProductClick = (productPath) => {
-        navigate(`/products?category=${productPath}`);
-    };
-
-    const contactInfo = [
-        {
-            icon: MapPin,
-            title: "Our Location",
-            details: ["B-701, Silver Coin,", "opposite Uttran Power House", "Chorasi, Surat – 394105"],
-            color: "text-blue-600"
-        },
-        {
-            icon: Phone,
-            title: "Phone Number",
-            details: ["+91 79843 33872", "+44 74421 09245"],
-            color: "text-green-600"
-        },
-        {
-            icon: Mail,
-            title: "Email Address",
-            details: ["klninternational.pvt.ltd@gmail.com"],
-            color: "text-red-600"
-        },
-        {
-            icon: Clock,
-            title: "Business Hours",
-            details: ["Monday - Friday: 9AM - 6PM", "Saturday: 10AM - 4PM"],
-            color: "text-purple-600"
-        }
-    ];
-
-    const InfoCard = ({ icon: Icon, title, details, color }) => (
-        <div className="bg-white p-6 rounded-lg shadow-lg border-2 border-amber-100">
-            <div className={`${color} mb-4`}>
-                <Icon size={24} />
-            </div>
-            <h3 className="text-xl font-serif font-semibold text-[#0c73af] mb-2">
-                {title}
-            </h3>
-            {details.map((detail, index) => (
-                <p key={index} className="text-amber-700">
-                    {detail}
-                </p>
+const Ribbon = () => (
+    <div className="bg-[#21130c] text-[#fff6e4] py-5 sm:py-7 overflow-hidden -rotate-1 scale-[1.02] relative z-20 -mt-4 lg:-mt-6">
+        <div className="marquee">
+            {[...SpicesData, ...SpicesData].map((p, i) => (
+                <Link key={i} to={productPath(p.name)} tabIndex={i < SpicesData.length ? 0 : -1} aria-hidden={i >= SpicesData.length} className="flex items-center shrink-0 pr-8 hover:opacity-70 transition-opacity">
+                    <img src={worldOf(p.name).thumb} alt="" className="w-20 sm:w-28 mr-4" loading="lazy" />
+                    <span className="display text-3xl sm:text-5xl whitespace-nowrap">{p.name}</span>
+                </Link>
             ))}
         </div>
-    );
+    </div>
+);
 
+const mixed = ['Turmeric Powder', 'Chilli Powder', 'Green Cardamom', 'Garlic Powder', 'Groundnut in Shell', 'Moringa Leaf Powder', 'Coriander Seeds', 'Ripe Banana Powder'].map((n) => worldOf(n).pieces[0]);
+
+// Only above and below the words, never behind them
+const EDGES = [
+    { x: 4, y: 3, s: 9, d: 20, b: 0, r: -18 }, { x: 88, y: 4, s: 9, d: 20, b: 0, r: 24 }, { x: 30, y: 2, s: 7, d: 12, b: 0, r: 60 }, { x: 62, y: 3, s: 7, d: 14, b: 0, r: -40 },
+    { x: 6, y: 86, s: 9, d: 20, b: 0, r: 30 }, { x: 86, y: 86, s: 9, d: 20, b: 0, r: -12 }, { x: 34, y: 88, s: 7, d: 12, b: 0, r: 80 }, { x: 60, y: 87, s: 7, d: 12, b: 0, r: 10 },
+];
+
+const Talk = () => (
+    <section onPointerMove={trackMouse} className="relative overflow-hidden bg-[#ffc02e] text-[#4a0c05] py-32 sm:py-44">
+        <Pieces pieces={mixed} spots={EDGES} />
+        <div className="relative z-20 max-w-4xl mx-auto px-5 sm:px-8 text-center">
+            <Headline colour="#b3120a" className="text-[clamp(3rem,8.6vw,7.8rem)]">Ask, and get a clear answer</Headline>
+            <Reveal delay={0.15}>
+                <p className="mt-6 text-xl sm:text-2xl leading-relaxed max-w-2xl mx-auto">We are a young merchant exporter in Surat, Gujarat. You deal directly with the director, from the first question until the goods arrive.</p>
+                <div className="mt-9 flex flex-wrap justify-center gap-3">
+                    <a href={whatsappLink('Hello, I have a question about your products.')} target="_blank" rel="noopener noreferrer" className="btn" style={{ '--b': '#b3120a', '--c': '#fff6e4', '--h': '#4a0c05', '--hc': '#fff6e4' }}><WhatsappIcon /> Write on WhatsApp</a>
+                    <a href={`mailto:${company.email}`} className="btn btn-line" style={{ '--c': '#4a0c05', '--h': '#4a0c05', '--hc': '#ffc02e' }}>Send an email</a>
+                </div>
+            </Reveal>
+        </div>
+    </section>
+);
+
+const Home = () => {
+    const [intro, setIntro] = useState(introWanted);
+    const [heroKey, setHeroKey] = useState(0);
     return (
-        <>
-            <Helmet>
-                <title>KLN International - Global Agricultural Products & Textiles</title>
-                <meta name="description" content="KLN International delivers premium agricultural products, spices, rice, fabrics, and more worldwide. Discover our sustainable farming practices and exceptional quality control." />
-
-                {/* Open Graph / Facebook */}
-                <meta property="og:type" content="website" />
-                <meta property="og:title" content="KLN International - Global Agricultural Products & Textiles" />
-                <meta property="og:description" content="Premium agricultural products, spices, rice, and textiles with worldwide delivery. Quality and sustainability guaranteed." />
-                <meta property="og:image" content={logo} />
-
-                {/* Twitter */}
-                <meta name="twitter:card" content={logo} />
-                <meta name="twitter:title" content="KLN International - Global Agricultural Products" />
-                <meta name="twitter:description" content="Premium agricultural products, spices, rice, and textiles with worldwide delivery. Quality and sustainability guaranteed." />
-
-                {/* Additional SEO tags */}
-                <meta name="keywords" content="agricultural products, spices, rice, textiles, fabric, global delivery, sustainable farming, KLN International" />
-                <link rel="canonical" href="https://www.kln-international.com/" />
-
-                {/* Structured Data */}
-                <script type="application/ld+json">
-                    {JSON.stringify({
-                        "@context": "https://schema.org",
-                        "@type": "Organization",
-                        "name": "KLN International",
-                        "description": "Global supplier of premium agricultural products and textiles",
-                        "url": "https://www.kln-international.com/",
-                        "contactPoint": {
-                            "@type": "ContactPoint",
-                            "telephone": "+91 79843 33872",
-                            "contactType": "customer service",
-                            "availableLanguage": ["English"]
-                        },
-                        "address": {
-                            "@type": "PostalAddress",
-                            "streetAddress": "B-701, Silver Coin, opposite Uttran Power House",
-                            "addressLocality": "Chorasi, Surat",
-                            "postalCode": "394105",
-                            "addressCountry": "IN"
-                        }
-                    })}
-                </script>
-            </Helmet>
-
-            <main className="relative min-h-screen bg-gradient-to-b from-amber-50 to-white">
-                <div className="z-0">
-                    <BackgroundImage bgImage={masterBg} />
+    <>
+        {intro && <Intro onStart={() => setHeroKey((k) => k + 1)} onDone={() => setIntro(false)} />}
+        <Helmet>
+            <title>KLN International | Indian spices, seeds and groundnuts</title>
+            <meta name="description" content="KLN International, a merchant exporter in Surat, India, supplies Indian spices, sesame seeds and groundnuts. No minimum order. Ask for a quotation." />
+            <meta property="og:type" content="website" />
+            <meta property="og:title" content="KLN International | Indian spices, seeds and groundnuts" />
+            <meta property="og:description" content="Merchant exporter in Surat, India. No minimum order." />
+            <link rel="canonical" href="https://kln-international.com/" />
+            <script type="application/ld+json">
+                {JSON.stringify({
+                    '@context': 'https://schema.org', '@type': 'Organization', name: company.legalName, url: 'https://kln-international.com/',
+                    logo: `https://kln-international.com${logo}`, email: company.email, telephone: company.phone,
+                    address: { '@type': 'PostalAddress', streetAddress: 'B-701, Silver Coin, opposite Uttran Power House, Chorasi', addressLocality: 'Surat', addressRegion: 'Gujarat', postalCode: '394105', addressCountry: 'IN' },
+                })}
+            </script>
+        </Helmet>
+        <main className="overflow-x-clip">
+            <Hero key={heroKey} />
+            <Ribbon />
+            <section className="bg-[#fff6e4] pt-24 pb-24 sm:pt-32">
+                <div className="max-w-[1360px] mx-auto px-4 sm:px-8">
+                    <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
+                        <Headline colour="#6b1532" className="text-[clamp(2.8rem,7.4vw,6.6rem)] max-w-[9em]">Pick a colour, meet a spice</Headline>
+                        <Link to="/products" className="btn">All products <ArrowRight size={20} /></Link>
+                    </div>
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
+                        {featured.map((name, i) => (
+                            <Reveal key={name} delay={(i % 4) * 0.08} y={90} className={i % 2 ? 'lg:translate-y-10' : ''}>
+                                <ProductTile product={SpicesData.find((p) => p.name === name)} />
+                            </Reveal>
+                        ))}
+                    </div>
                 </div>
-
-                <div className="relative z-10">
-                    <header>
-                        {isMobile ? <HeroMobile /> : <Hero />}
-                    </header>
-
-                    {/* about us */}
-                    <section
-                        aria-label="About KLN International"
-                        className="py-20 bg-amber-50 bg-opacity-90"
-                    >
-                        <div className="container mx-auto px-4">
-                            <div className="text-center mb-16">
-                                <h2 className="text-4xl sm:text-5xl font-serif font-bold mb-4 text-[#0c73af]">About KLN International</h2>
-                                <div className="w-24 h-1 bg-[#006dad] mx-auto mb-4 rounded-full" />
-                            </div>
-                            <div className="max-w-3xl mx-auto text-center">
-                                <p className="text-lg text-amber-800 mb-8">
-                                    We are passionate about bringing the finest quality agricultural products to the International market. Our commitment to sustainable farming practices and exceptional quality control ensures that we deliver only the best products to our customers.
-                                </p>
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* world map */}
-                    {/* <WorldMap /> */}
-
-                    {/* our products */}
-                    <section
-                        aria-label="Our Products"
-                        className="py-20"
-                    >
-                        <div className="container mx-auto">
-                            <div className="text-center mb-16">
-                                <ShoppingBag className="mx-auto mb-4 text-[#0c73af]" size={40} />
-                                <h2 className="text-4xl sm:text-5xl font-serif font-bold mb-4 text-[#0c73af]">Our Products</h2>
-                                <div className="w-24 h-1 bg-[#006dad] mx-auto mb-4 rounded-full" />
-                            </div>
-                            <Swiper
-                                slidesPerView={4}
-                                spaceBetween={30}
-                                loop={true}
-                                speed={3000}
-                                autoplay={{
-                                    delay: 0,
-                                    disableOnInteraction: false,
-                                }}
-                                modules={[Autoplay]}
-                                className="mySwiper"
-                                breakpoints={{
-                                    320: {
-                                        slidesPerView: 1,
-                                        spaceBetween: 20
-                                    },
-                                    768: {
-                                        slidesPerView: 2,
-                                        spaceBetween: 30
-                                    },
-                                    1024: {
-                                        slidesPerView: 3,
-                                        spaceBetween: 30
-                                    },
-                                    1280: {
-                                        slidesPerView: 4,
-                                        spaceBetween: 30
-                                    }
-                                }}
-                            >
-                                {productPreviews.map((product, index) => (
-                                    <SwiperSlide key={index}>
-                                        <motion.div
-                                            className="bg-white rounded-xl overflow-hidden shadow-lg border-2 my-10 border-amber-100 hover:shadow-2xl transition-all duration-300 cursor-pointer"
-                                            whileHover={{ scale: 1.02 }}
-                                            onClick={() => handleProductClick(product.path)}
-                                        >
-                                            <div className="relative h-48 overflow-hidden">
-                                                <img
-                                                    src={product.mainImage}
-                                                    alt={product.title}
-                                                    className="w-full h-full object-cover transform hover:scale-110 transition-transform duration-500"
-                                                />
-                                                <div className="absolute inset-0 bg-gradient-to-t from-amber-900/50 to-transparent" />
-                                            </div>
-                                            <div className="p-6">
-                                                <h3 className="text-2xl font-serif font-bold mb-3 text-[#0c73af]">{product.title}</h3>
-                                                <div className="w-16 h-0.5 bg-amber-200 mb-4" />
-                                                <p className="text-amber-700 line-clamp-2">{product.description}</p>
-                                            </div>
-                                        </motion.div>
-                                    </SwiperSlide>
-                                ))}
-                            </Swiper>
-                        </div>
-                    </section>
-
-                    {/* client testimonials */}
-                    {/* <section
-                        aria-label="Client Testimonials"
-                        className="py-20 bg-amber-50 bg-opacity-90"
-                    >
-                        <div className="container mx-auto px-4">
-                            <div className="text-center mb-16">
-                                <h2 className="text-4xl sm:text-5xl font-serif font-bold mb-4 text-[#0c73af]">What Our Clients Say</h2>
-                                <div className="w-24 h-1 bg-[#006dad] mx-auto mb-4 rounded-full" />
-                            </div>
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                                <div className="bg-white p-8 rounded-lg shadow-lg border-2 border-amber-100">
-                                    <p className="text-amber-700 mb-4">"Outstanding quality and reliable service. KLN International has been our trusted supplier for years."</p>
-                                    <p className="font-serif font-bold text-[#0c73af]">- John Smith, Food Processing Co.</p>
-                                </div>
-                                <div className="bg-white p-8 rounded-lg shadow-lg border-2 border-amber-100">
-                                    <p className="text-amber-700 mb-4">"Their commitment to quality and sustainability sets them apart in the industry."</p>
-                                    <p className="font-serif font-bold text-[#0c73af]">- Sarah Johnson, International Foods Ltd.</p>
-                                </div>
-                                <div className="bg-white p-8 rounded-lg shadow-lg border-2 border-amber-100">
-                                    <p className="text-amber-700 mb-4">"Excellent products backed by exceptional customer service. Highly recommended!"</p>
-                                    <p className="font-serif font-bold text-[#0c73af]">- Michael Chen, Asian Markets Inc.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </section> */}
-
-                    {/* get in touch */}
-                    <section
-                        aria-label="Contact Information"
-                        className="py-20 bg-amber-50 bg-opacity-90"
-                    >
-                        <div className="container mx-auto px-4">
-                            <div className="text-center mb-16">
-                                <h2 className="text-4xl sm:text-5xl font-serif font-bold mb-4 text-[#0c73af]">Get In Touch</h2>
-                                <div className="w-24 h-1 bg-[#006dad] mx-auto mb-4 rounded-full" />
-                                <p className="text-amber-700 text-lg max-w-2xl mx-auto px-4">
-                                    Have questions about our products or services? We're here to help and would love to hear from you.
-                                </p>
-                            </div>
-
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-                                {contactInfo.map((info, index) => (
-                                    <InfoCard key={index} {...info} />
-                                ))}
-                            </div>
-                        </div>
-                    </section>
-
-                    {/* our manufacturing partners */}
-                    <section
-                        aria-label="Manufacturing Partners"
-                        // className="py-20 bg-gradient-to-b from-white to-amber-50/30"
-                        className="py-20"
-                    >
-                        <div className="container mx-auto px-4">
-                            <div className="text-center mb-16">
-                                <h2 className="text-4xl sm:text-5xl font-serif font-bold mb-4 text-[#0c73af]">
-                                    Our Manufacturing Partners
-                                </h2>
-                                <div className="w-24 h-1 bg-[#006dad] mx-auto mb-4 rounded-full" />
-                                <p className="text-amber-800 text-lg max-w-2xl mx-auto px-4">
-                                    Collaborating with industry leaders to deliver excellence
-                                </p>
-                            </div>
-
-                            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                                <ManufacturingPartners />
-                            </div>
-                        </div>
-                    </section>
-
-                </div>
-            </main>
-        </>
+            </section>
+            <div className="h-0 lg:h-10 bg-[#fff6e4]" />
+            <Amount />
+            <Journey />
+            <Talk />
+        </main>
+    </>
     );
 };
 

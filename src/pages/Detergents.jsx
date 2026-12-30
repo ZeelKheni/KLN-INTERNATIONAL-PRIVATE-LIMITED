@@ -9,7 +9,7 @@ import { DetergentBleachData } from '@/lib/detergent';
 
 import loadingAnimation from '../assets/loading-animation.json';
 
-import masterBg from '../assets/master-bg.png';
+import masterBg from '../assets/master-bg.webp';
 
 const DetergentBleach = () => {
     const products = useMemo(() => [...DetergentBleachData], []);

@@ -1,456 +1,158 @@
-import { useEffect, useState } from "react";
-import { useNavigate, useParams } from "react-router-dom";
-import Lottie from "lottie-react";
+import { useEffect, useRef } from "react";
+import { Link, useNavigate, useParams } from "react-router-dom";
+import { Helmet } from "react-helmet-async";
 import { motion, useScroll, useTransform } from "framer-motion";
-import {
-    Award,
-    ChevronRight,
-    Leaf,
-    Package,
-    Shield,    
-} from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
-import loadingAnimation from '../assets/loading-animation.json';
-import BackgroundImage from "../component/bg";
+import { SpicesData, SpicesDetailedData } from "@/lib/spices";
+import { FruitsData, FruitsDetailedData } from "@/lib/fruits";
+import { RiceData, RiceDetailedData } from "@/lib/rice";
+import { FabricsData, FabricsDetailedData } from "@/lib/fabrics";
+import { CoconutData, CoconutDetailedData } from "@/lib/coconut";
+import { whatsappLink } from "@/lib/company";
+import { productPath, wordOf, worldOf } from "@/lib/worlds";
+import Fit from "@/component/Fit";
+import Depth from "@/component/Depth";
+import WhatsappIcon from "@/component/WhatsappIcon";
+import { stageVars, useFoot } from "@/component/Stage";
+import { FRESH } from "@/lib/fresh";
+import { BigName, Pieces, trackMouse } from "@/component/World";
+import { Headline, Reveal } from "@/component/Reveal";
 
-import { SpicesColorData, SpicesDetailedData } from "@/lib/spices";
-import { FruitsColorData, FruitsDetailedData } from "@/lib/fruits";
-import { RiceColorData, RiceDetailedData } from "@/lib/rice";
-import { FabricsColorData, FabricsDetailedData } from "@/lib/fabrics";
-import { CoconutColorData, CoconutDetailedData } from "@/lib/coconut";
+const products = [...SpicesDetailedData, ...FruitsDetailedData, ...RiceDetailedData, ...CoconutDetailedData, ...FabricsDetailedData];
+const order = [...SpicesData, ...FruitsData, ...RiceData, ...CoconutData, ...FabricsData];
 
-const dataTemplate = [
-    ...SpicesDetailedData,
-    ...FruitsDetailedData,
-    ...RiceDetailedData,
-    ...FabricsDetailedData,
-    ...CoconutDetailedData
-]
+// Statements that KLN cannot prove, or that food law restricts, never reach the page.
+const CLAIM = /organic|certif|health|immun|diabet|blood|heart|disease|antioxid|inflamm|cancer|remed|medicin|nutri|vitamin|digest|sustainab|eco-friendly|worldwide/i;
+const allowed = (list = []) => list.filter((i) => !CLAIM.test(`${i.title} ${i.description}`)).map((i) => i.title);
+const cleanText = (text = '') => {
+    const kept = text.split(/(?<=\.)\s+/).filter((s) => !CLAIM.test(s)).join(' ');
+    return kept || null;
+};
 
-const colorPaletteTemplate = [
-    ...SpicesColorData,
-    ...FruitsColorData,
-    ...RiceColorData,
-    ...FabricsColorData,
-    ...CoconutColorData
+const find = (list, name) => list.find((p) => p.name && p.name.toLowerCase() === name.toLowerCase());
+
+const steps = [
+    ['Tell us what you need', 'The product, the specification, the quantity and the port or city of delivery. There is no minimum order.'],
+    ['Get a quotation', 'It states the price, packing, delivery term and payment terms.'],
+    ['Check before you order', "The producer's certificates and lab reports are available on request."],
 ];
+
+const Top = ({ data, world, description }) => {
+    const ref = useRef(null);
+    const [footRef, foot] = useFoot();
+    const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
+    const rotate = useTransform(scrollYProgress, [0, 1], [0, 7]);
+    const plain = data.name.replace(/\s*\(.*\)/, '');
+    const word = wordOf(data.name);
+
+    return (
+        <section ref={ref} data-depth onPointerMove={trackMouse} className="stage relative overflow-hidden" style={{ background: world.bg, color: world.text, ...stageVars(word, foot) }}>
+            <div className="stage-word"><BigName text={word} colour={world.title} delay={0.35} /></div>
+            <div className={`stage-picture ${world.bowl ? '' : 'stage-photo'}`}>
+                <Pieces pieces={world.pieces} />
+                <motion.div style={{ rotate: world.bowl ? rotate : 0 }} className="relative z-10 h-full">
+                    <motion.div className="h-full" initial={{ y: '80%', rotate: -22 }} animate={{ y: 0, rotate: 0 }} transition={{ duration: 1.35, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}>
+                        {world.bowl
+                            ? <Depth world={world} alt={data.name} />
+                            : <Fit src={data.img} alt={data.name} photo align="end" loading="eager" />}
+                    </motion.div>
+                </motion.div>
+            </div>
+            <div ref={footRef} className="stage-foot z-40 px-5 sm:px-10 lg:px-12 pt-5 pb-14 max-lg:space-y-6">
+                <div>
+                    <h1 className="display text-[2.1rem] sm:text-5xl lg:text-[clamp(1.8rem,2.9vw,3rem)]" style={{ color: world.title }}>{plain}</h1>
+                    {description && <p className="mt-3 text-lg xl:text-xl leading-snug">{description}</p>}
+                </div>
+                <div className="flex flex-col sm:flex-row lg:flex-col lg:items-end gap-3">
+                    <Link to={`/contact?product=${encodeURIComponent(data.name)}#inquiry`} className="btn" style={{ '--b': world.title, '--c': world.bg, '--h': world.text, '--hc': world.bg }}>Ask for a quotation <ArrowRight size={20} /></Link>
+                    <a href={whatsappLink(`Hello, I would like a quotation for ${data.name}.`)} target="_blank" rel="noopener noreferrer" className="btn" style={{ '--b': '#25D366', '--c': '#06210f', '--h': '#fff', '--hc': '#06210f' }}><WhatsappIcon /> WhatsApp</a>
+                </div>
+            </div>
+        </section>
+    );
+};
+
+const Next = ({ name }) => {
+    const w = worldOf(name);
+    const item = order.find((p) => p.name === name);
+    return (
+        <Link to={productPath(name)} className="group block overflow-hidden" style={{ background: w.bg, color: w.text }}>
+            <div className="max-w-[1320px] mx-auto px-5 sm:px-8 py-14 sm:py-16 grid sm:grid-cols-[1fr_1.1fr] gap-8 items-center">
+                <div>
+                    <p className="text-xl font-semibold flex items-center gap-2 group-hover:gap-5 transition-all">Next product <ArrowRight size={20} /></p>
+                    <p className="display mt-2 text-[clamp(2.6rem,6vw,6rem)]" style={{ color: w.title }}>{name.replace(/\s*\(.*\)/, '')}</p>
+                </div>
+                <div className="h-[54vw] sm:h-[min(30vw,420px)] transition-transform duration-1000 group-hover:-rotate-3 group-hover:scale-[1.03]"><Fit src={w.bowl || item.image} photo={!w.bowl} /></div>
+            </div>
+        </Link>
+    );
+};
 
 const MainProductDetails = () => {
     const { name } = useParams();
     const navigate = useNavigate();
-    const [data, setData] = useState(null);
-    const [colorPalette, setColorPalette] = useState(null);
+    const found = find(products, name.replace(/\+/g, ' '));
+    const data = found && { ...found, ...FRESH[found.name] };
 
-    const { scrollYProgress } = useScroll();
-    const backgroundY = useTransform(scrollYProgress, [0, 1], ['0%', '50%']);
+    useEffect(() => { if (!found) navigate('/products', { replace: true }); }, [found, navigate]);
+    if (!data) return null;
 
-    useEffect(() => {
-        // Find product by name
-        const formattedName = name.replace(/\+/g, ' ');
-        const productData = dataTemplate.find(product => product.name && product.name.toLowerCase() === formattedName.toLowerCase());
-        const colorPaletteData = colorPaletteTemplate.find(color => color.name && color.name.toLowerCase() === formattedName.toLowerCase());
-
-        if (productData) {
-            setData(productData);
-            setColorPalette(colorPaletteData);
-        } else {
-            // Redirect to main products page or show error page
-            navigate('/products');
-        }        
-    }, [name, navigate]);    
-
-    if (!data || !colorPalette) {
-        return (
-            <div className="h-screen flex items-center justify-center bg-amber-50">
-                <div className="w-48 h-48 lg:w-96 lg:h-96">
-                    <Lottie animationData={loadingAnimation} loop={true} autoplay={true} />
-                </div>
-            </div>
-        );
-    }
-
-    const advancedFloatAnimation = {
-        initial: {
-            y: 0,
-            rotate: 0,
-            scale: 1
-        },
-        animate: {
-            y: [0, -15, -10, 0, 5],
-            rotate: [0, 2, -2, 0],
-            scale: [1, 1.02, 0.98, 1],
-            transition: {
-                y: {
-                    duration: 5,
-                    repeat: Infinity,
-                    repeatType: "mirror",
-                    ease: "easeInOut"
-                },
-                rotate: {
-                    duration: 6,
-                    repeat: Infinity,
-                    repeatType: "mirror",
-                    ease: "easeInOut"
-                },
-                scale: {
-                    duration: 4,
-                    repeat: Infinity,
-                    repeatType: "mirror",
-                    ease: "easeInOut"
-                }
-            }
-        },
-        hover: {
-            scale: 1.05,
-            rotate: 3,
-            transition: {
-                duration: 0.3
-            }
-        },
-        tap: {
-            scale: 0.95,
-            transition: {
-                duration: 0.2
-            }
-        }
-    };
+    const world = worldOf(data.name);
+    const uses = data.uses || allowed(data.versatileUses);
+    const description = data.uses ? data.productDescription : cleanText(data.productDescription);
+    const next = order[(order.findIndex((p) => p.name === data.name) + 1) % order.length].name;
+    const specs = [
+        data.form && ['Form', data.form],
+        data.origin && ['Origin', data.origin],
+        ['Minimum order', 'None. Order the quantity you need'],
+        ['Packing', 'Tell us the pack size and type you need'],
+        data.ask && ['Specification', `Tell us your limits for ${data.ask}`],
+        ['Documents', "Producer's certificates and lab reports on request"],
+    ].filter(Boolean);
 
     return (
-        <div style={{ backgroundColor: colorPalette.background.main }} className="relative min-h-screen overflow-hidden font-serif">
-            {data.bgImage && <BackgroundImage bgImage={data.bgImage} />}
+        <div key={data.name}>
+            <Helmet>
+                <title>{`${data.name} | KLN International, India`}</title>
+                <meta name="description" content={`${data.name} supplied from India by KLN International, Surat. No minimum order. Ask for a quotation.`} />
+            </Helmet>
+            <Top data={data} world={world} description={description} />
 
-            {/* Background elements */}
-            <div className="fixed inset-0 pointer-events-none">
-                <motion.div
-                    style={{ 
-                        y: backgroundY,
-                        backgroundColor: colorPalette.background.element1
-                    }}
-                    className="absolute top-0 left-0 w-96 h-96 rounded-full blur-3xl opacity-50"
-                />
-                <motion.div
-                    style={{ 
-                        y: backgroundY,
-                        backgroundColor: colorPalette.background.element2
-                    }}
-                    className="absolute bottom-0 right-0 w-96 h-96 rounded-full blur-3xl opacity-50"
-                />
-
-                {/* Keep existing floating images */}
-                {data.vector1 && (
-                    <motion.div
-                        initial="initial"
-                        animate="animate"
-                        whileHover="hover"
-                        whileTap="tap"
-                        variants={advancedFloatAnimation}
-                        className="absolute top-20 left-10 w-32 h-32 opacity-75"
-                    >
-                        <img src={data.vector1} alt="Decorative banana" className="w-full h-full" />
-                    </motion.div>
-                )}
-                {data.vector2 && (
-                    <motion.div
-                        initial="initial"
-                        animate="animate"
-                        whileHover="hover"
-                        whileTap="tap"
-                        variants={advancedFloatAnimation}
-                        className="absolute bottom-20 right-10 w-32 h-32 opacity-75"
-                    >
-                        <img src={data.vector2} alt="Decorative banana" className="w-full h-full" />
-                    </motion.div>
-                )}
-            </div>
-
-            <div className="relative z-10">
-                {/* Header section */}
-                <motion.header
-                    className="pt-28 sm:pt-24 md:pt-24 lg:pt-32 pb-6 sm:pb-16 md:pb-20 px-4 sm:px-6 text-center"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ duration: 1.2 }}
-                >
-                    <div className="max-w-5xl mx-auto">
-                        <motion.h1
-                            style={{ color: colorPalette.text.mainHeadings.primary }}
-                            className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-serif font-bold tracking-wide"
-                            initial={{ y: 50, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ duration: 1, delay: 0.2 }}
-                        >
-                            {data.mainHeadings[0]}
-                        </motion.h1>
-                        <motion.h2
-                            style={{ color: colorPalette.text.mainHeadings.secondary }}
-                            className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-serif font-bold mt-2 sm:mt-4"
-                            initial={{ y: 50, opacity: 0 }}
-                            animate={{ y: 0, opacity: 1 }}
-                            transition={{ duration: 1, delay: 0.4 }}
-                        >
-                            {data.mainHeadings[1]}
-                        </motion.h2>
-                        <motion.div
-                            className="mt-6 sm:mt-8 flex flex-col sm:flex-row justify-center items-center gap-2 sm:gap-4"
-                            initial={{ opacity: 0 }}
-                            animate={{ opacity: 1 }}
-                            transition={{ delay: 0.8 }}
-                        >
-                            <span style={{ color: colorPalette.text.subHeadings }} className="text-base sm:text-lg md:text-xl tracking-[0.3em] uppercase">{data.subHeadings[0]}</span>
-                            <span style={{ color: colorPalette.text.subHeadings }} className="hidden sm:block text-base sm:text-lg md:text-xl tracking-[0.3em]">•</span>
-                            <span style={{ color: colorPalette.text.subHeadings }} className="text-base sm:text-lg md:text-xl tracking-[0.3em] uppercase">{data.subHeadings[1]}</span>
-                            <span style={{ color: colorPalette.text.subHeadings }} className="hidden sm:block text-base sm:text-lg md:text-xl tracking-[0.3em]">•</span>
-                            <span style={{ color: colorPalette.text.subHeadings }} className="text-base sm:text-lg md:text-xl tracking-[0.3em] uppercase">{data.subHeadings[2]}</span>
-                        </motion.div>
-                    </div>
-                </motion.header>
-
-                {/* Product Section */}
-                <section className="py-20 px-6">
-                    <div className="max-w-7xl mx-auto">
-                        <div className="grid md:grid-cols-2 gap-16 items-center">
-                            {/* Product Image */}
-                            <motion.div
-                                className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"
-                                initial={{ opacity: 0, x: -50 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 1 }}
-                            >
-                                <div className="relative rounded-3xl overflow-hidden bg-white/50 p-2 sm:p-4 lg:p-6">
-                                    <motion.img
-                                        src={data.img}
-                                        alt="Product"
-                                        className="w-full h-auto rounded-xl sm:rounded-2xl"
-                                        whileHover={{ scale: 1.05 }}
-                                        transition={{ duration: 0.4 }}
-                                    />
-
-                                    {/* Floating Specs */}
-                                    <div className="hidden md:block">
-                                        <motion.div
-                                            style={{ borderColor: `${colorPalette.text.floatingSpecs.primary}20` }}
-                                            className="absolute -right-2 lg:-right-4 top-1/3 bg-white/90 shadow-lg p-4 lg:p-6 rounded-xl lg:rounded-2xl border"
-                                            initial={{ x: 50, opacity: 0 }}
-                                            animate={{ x: 0, opacity: 1 }}
-                                            transition={{ delay: 0.6 }}
-                                        >
-                                            <p style={{ color: colorPalette.text.floatingSpecs.primary }} className="text-xs lg:text-sm font-medium">Purity Level</p>
-                                            <p style={{ color: colorPalette.text.floatingSpecs.secondary }} className="text-2xl lg:text-3xl font-bold">99.9%</p>
-                                        </motion.div>
-                                        <motion.div
-                                            style={{ borderColor: `${colorPalette.text.floatingSpecs.primary}20` }}
-                                            className="absolute -left-2 lg:-left-4 bottom-1/4 bg-white/90 shadow-lg p-4 lg:p-6 rounded-xl lg:rounded-2xl border"
-                                            initial={{ x: -50, opacity: 0 }}
-                                            animate={{ x: 0, opacity: 1 }}
-                                            transition={{ delay: 0.8 }}
-                                        >
-                                            <p style={{ color: colorPalette.text.floatingSpecs.primary }} className="text-xs lg:text-sm font-medium">Quality Grade</p>
-                                            <p style={{ color: colorPalette.text.floatingSpecs.secondary }} className="text-2xl lg:text-3xl font-bold">Premium</p>
-                                        </motion.div>
-                                    </div>
-                                </div>
-                            </motion.div>
-
-                            {/* Product Details */}
-                            <motion.div
-                                className="space-y-12"
-                                initial={{ opacity: 0, x: 50 }}
-                                animate={{ opacity: 1, x: 0 }}
-                                transition={{ duration: 1 }}
-                            >
-                                <div className="space-y-6">
-                                    <h3 style={{ color: colorPalette.text.productTitle }} className="text-5xl font-serif font-bold">{data.productTitle}</h3>
-                                    <p style={{ color: colorPalette.text.productDescription }} className="text-lg leading-relaxed">
-                                        {data.productDescription}
-                                    </p>
-                                </div>
-
-                                {/* Features Grid */}
-                                <div className="grid grid-cols-2 gap-6">
-                                    {[
-                                        { icon: Shield, label: "Quality", value: "Premium Grade" },
-                                        { icon: Award, label: "Certified", value: "100% Organic" },
-                                        { icon: Leaf, label: "Source", value: "Natural" },
-                                        { icon: Package, label: "Packaging", value: "Airtight Seal" }
-                                    ].map((feature, index) => (
-                                        <motion.div
-                                            key={index}
-                                            style={{ borderColor: `${colorPalette.text.floatingSpecs.primary}20` }}
-                                            className="bg-white/80 backdrop-blur-sm shadow-md rounded-2xl p-6 border"
-                                            initial={{ opacity: 0, y: 20 }}
-                                            animate={{ opacity: 1, y: 0 }}
-                                            transition={{ delay: index * 0.1 }}
-                                            whileHover={{ scale: 1.03 }}
-                                        >
-                                            <feature.icon style={{ color: colorPalette.text.floatingSpecs.primary }} className="w-8 h-8 mb-3" />
-                                            <p style={{ color: colorPalette.text.floatingSpecs.primary }} className="text-sm font-medium">{feature.label}</p>
-                                            <p style={{ color: colorPalette.text.floatingSpecs.secondary }} className="font-bold mt-1">{feature.value}</p>
-                                        </motion.div>
-                                    ))}
-                                </div>
-
-                                {/* CTAs */}
-                                <div className="flex gap-6 pt-6">
-                                    <motion.button
-                                        style={{ 
-                                            backgroundColor: colorPalette.buttons.orderNow.background,
-                                            color: 'white'
-                                        }}
-                                        className="px-10 py-4 rounded-xl font-medium flex items-center gap-2 group shadow-lg transition-colors"
-                                        whileHover={{ 
-                                            scale: 1.05,
-                                            backgroundColor: colorPalette.buttons.orderNow.hover
-                                        }}
-                                        whileTap={{ scale: 0.95 }}
-                                        onClick={() => navigate('/contact#inquiry')}
-                                    >
-                                        Inquiry Now
-                                        <ChevronRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                                    </motion.button>
-                                    <motion.button
-                                        style={{ 
-                                            borderColor: colorPalette.buttons.learnMore.border,
-                                            color: colorPalette.buttons.learnMore.text
-                                        }}
-                                        className="px-10 py-4 border-2 rounded-xl font-medium transition-colors"
-                                        whileHover={{ 
-                                            scale: 1.05,
-                                            backgroundColor: `${colorPalette.buttons.learnMore.hover}1a`
-                                        }}
-                                        whileTap={{ scale: 0.95 }}
-                                        onClick={() => navigate('#learn-more')}
-                                    >
-                                        Learn More
-                                    </motion.button>
-                                </div>
-                            </motion.div>
-                        </div>
-                    </div>
-                </section>
-
-                {/* Health Benefits Section */}
-                <section id="learn-more" className="py-20 px-6 bg-white/30">
-                    <motion.div
-                        className="max-w-7xl mx-auto"
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                    >
-                        <h3 style={{ color: colorPalette.text.productTitle }} className="text-4xl font-serif font-bold text-center mb-16">
-                            Health Benefits
-                        </h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {data.healthBenefits.map((benefit, index) => (
-                                <motion.div
-                                    key={index}
-                                    style={{ borderColor: `${colorPalette.text.floatingSpecs.primary}20` }}
-                                    className="bg-white/80 shadow-lg rounded-2xl p-8 border"
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: index * 0.1 }}
-                                    whileHover={{
-                                        scale: 1.03,
-                                        backgroundColor: "rgba(255, 255, 255, 0.9)"
-                                    }}
-                                >
-                                    <benefit.icon style={{ color: colorPalette.text.floatingSpecs.primary }} className="w-12 h-12 mb-4" />
-                                    <h4 style={{ color: colorPalette.text.productTitle }} className="text-xl font-bold mb-3">{benefit.title}</h4>
-                                    <p style={{ color: colorPalette.text.productDescription }} className="leading-relaxed">{benefit.description}</p>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-                </section>
-
-                {/* Versatile Uses */}
-                <section className="py-20 px-6 bg-white/20">
-                    <motion.div
-                        className="max-w-7xl mx-auto"
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        viewport={{ once: true }}
-                    >
-                        <h3 style={{ color: colorPalette.text.productTitle }} className="text-4xl font-serif font-bold text-center mb-16">
-                            {data.versatileUsesLabel}
-                        </h3>
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {data.versatileUses.map((benefit, index) => (
-                                <motion.div
-                                    key={index}
-                                    style={{ borderColor: `${colorPalette.text.floatingSpecs.primary}20` }}
-                                    className="bg-white/80 shadow-lg rounded-2xl p-8 border"
-                                    initial={{ opacity: 0, y: 20 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: index * 0.1 }}
-                                    whileHover={{
-                                        scale: 1.03,
-                                        backgroundColor: "rgba(255, 255, 255, 0.9)"
-                                    }}
-                                >
-                                    <benefit.icon style={{ color: colorPalette.text.floatingSpecs.primary }} className="w-12 h-12 mb-4" />
-                                    <h4 style={{ color: colorPalette.text.productTitle }} className="text-xl font-bold mb-3">{benefit.title}</h4>
-                                    <p style={{ color: colorPalette.text.productDescription }} className="leading-relaxed">{benefit.description}</p>
-                                </motion.div>
-                            ))}
-                        </div>
-                    </motion.div>
-                </section>
-
-                {/* Why Choose Our Product */}
-                <section className="py-20 px-6 bg-white/30">
-                    <div className="max-w-7xl mx-auto">
-                        <h2 style={{ color: colorPalette.text.productTitle }} className="text-4xl font-serif font-bold text-center mb-16">
-                            {data.whyChooseOurPowderLabel}
-                        </h2>
-
-                        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                            {data.whyChooseOurPowder.map((feature, index) => (
-                                <div
-                                    key={index}
-                                    style={{ borderColor: `${colorPalette.text.floatingSpecs.primary}20` }}
-                                    className="bg-white/80 shadow-lg rounded-2xl p-8 border hover:scale-105 transition-transform duration-300"
-                                >
-                                    <div className="flex items-center mb-4">
-                                        <feature.icon style={{ color: colorPalette.text.floatingSpecs.primary }} className="w-8 h-8 mr-4" />
-                                        <h3 style={{ color: colorPalette.text.productTitle }} className="text-xl font-bold">
-                                            {feature.title}
-                                        </h3>
-                                    </div>
-                                    <p style={{ color: colorPalette.text.productDescription }} className="leading-relaxed">
-                                        {feature.description}
-                                    </p>
-                                </div>
+            <section className="relative z-20 -mt-6 rounded-t-[44px] bg-[#fff6e4] text-[#21130c]">
+                <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28 grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16">
+                    <Headline colour="#0b5f91" className="text-[clamp(2.6rem,5.6vw,5rem)]">What you can order</Headline>
+                    <dl>
+                        {specs.map(([label, value], i) => (
+                            <Reveal key={label} delay={i * 0.05} y={26} className="grid sm:grid-cols-[11rem_1fr] gap-x-6 gap-y-1 py-5 border-t-2 border-[#21130c]">
+                                <dt className="text-xl font-semibold">{label}</dt><dd className="text-xl">{value}</dd>
+                            </Reveal>
+                        ))}
+                    </dl>
+                </div>
+                {uses.length > 0 && (
+                    <div className="py-16 sm:py-24 overflow-hidden" style={{ background: world.title, color: world.bg }}>
+                        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+                            <h2 className="text-2xl font-semibold mb-4">Where it is used</h2>
+                            {uses.map((use, i) => (
+                                <motion.p key={use} className="display text-[clamp(2.3rem,7.2vw,6.4rem)] !leading-[1.04]" initial={{ x: i % 2 ? 160 : -160, opacity: 0 }} whileInView={{ x: 0, opacity: 1 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}>{use}</motion.p>
                             ))}
                         </div>
                     </div>
-                </section>
-
-                {/* Video Section */}
-                {data.video && data.video.length > 0 && (
-                    <section className="py-20 px-6 bg-white/20">
-                        <div className="max-w-7xl mx-auto">
-                            <h2 style={{ color: colorPalette.text.productTitle }} className="text-4xl font-serif font-bold text-center mb-16">
-                                {data.videoLabel}
-                            </h2>
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                                {data.video.map((videoSrc, index) => (
-                                    <div key={index} className="relative w-full h-0 pb-[56.25%] rounded-2xl overflow-hidden shadow-xl">
-                                        <iframe
-                                            src={videoSrc}
-                                            title={`Product Video ${index + 1}`}
-                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                            allowFullScreen
-                                            className="absolute top-0 left-0 w-full h-full"
-                                        ></iframe>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </section>
                 )}
-            </div>
+                <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
+                    <Headline colour="#0b5f91" className="text-[clamp(2.6rem,5.6vw,5rem)] mb-10">How to order</Headline>
+                    <ol className="grid md:grid-cols-3 gap-8">
+                        {steps.map(([title, body], i) => (
+                            <li key={title}><Reveal delay={i * 0.1}>
+                                <span className="display grid place-items-center w-20 h-20 rounded-full text-4xl mb-5" style={{ background: world.bg, color: world.title }}>{i + 1}</span>
+                                <h3 className="text-2xl font-semibold mb-2">{title}</h3><p className="text-lg leading-relaxed">{body}</p>
+                            </Reveal></li>
+                        ))}
+                    </ol>
+                </div>
+            </section>
+            <Next name={next} />
         </div>
     );
 };

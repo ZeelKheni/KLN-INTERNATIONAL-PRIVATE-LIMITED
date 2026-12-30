@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import can from '../assets/can.png';
-import can1 from '../assets/1.png';
-import can2 from '../assets/2.png';
-import can3 from '../assets/3.png';
-import can4 from '../assets/4.png';
+import can1 from '../assets/1.webp';
+import can2 from '../assets/2.webp';
+import can3 from '../assets/3.webp';
+import can4 from '../assets/4.webp';
 import r1 from '../assets/r1.png';
 import r2 from '../assets/r2.png';
 import r3 from '../assets/r3.png';

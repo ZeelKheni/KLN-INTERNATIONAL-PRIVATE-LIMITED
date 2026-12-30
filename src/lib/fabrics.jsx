@@ -23,21 +23,21 @@ import {
 } from 'lucide-react';
 
 
-import cottonImg from '../assets/Fabrics/Cotton-fabric-1.jpeg';
-import hempImg from '../assets/Fabrics/hemp-fabric-1.jpeg';
-import coirImg from '../assets/Fabrics/coir-fabric-1.jpeg';
-import ramieImg from '../assets/Fabrics/Ramie-fabric-1.jpeg';
-import sisalImg from '../assets/Fabrics/Sisal-fabric-1.jpeg';
-import polyesterImg from '../assets/Fabrics/Polyester-Fabric-1.jpg';
-import nylonImg from '../assets/Fabrics/Nylon-Fabric-1.jpeg';
-import acrylicImg from '../assets/Fabrics/Acrylic-Fabrics-1.jpeg';
-import spandexImg from '../assets/Fabrics/Spandex-Fabric-1.jpg';
-import pvcImg from '../assets/Fabrics/PVC-Fabrics-1.jpeg';
-import polypropyleneImg from '../assets/Fabrics/Polypropylene-Fabrics-1.jpg';
-import polyCottonImg from '../assets/Fabrics/Poly-Cotton-1.jpeg';
-import cottonLinenImg from '../assets/Fabrics/Cotton-Linen-Fabric-1.jpeg';
-import nylonSpandexImg from '../assets/Fabrics/Nylon-Spandex-Fabric-1.jpeg';
-import hempCottonImg from '../assets/Fabrics/Hemp-Cotton-Fabric-1.jpeg';
+import cottonImg from '../assets/Fabrics/Cotton-fabric-1.webp';
+import hempImg from '../assets/Fabrics/hemp-fabric-1.webp';
+import coirImg from '../assets/Fabrics/coir-fabric-1.webp';
+import ramieImg from '../assets/Fabrics/Ramie-fabric-1.webp';
+import sisalImg from '../assets/Fabrics/Sisal-fabric-1.webp';
+import polyesterImg from '../assets/Fabrics/Polyester-Fabric-1.webp';
+import nylonImg from '../assets/Fabrics/Nylon-Fabric-1.webp';
+import acrylicImg from '../assets/Fabrics/Acrylic-Fabrics-1.webp';
+import spandexImg from '../assets/Fabrics/Spandex-Fabric-1.webp';
+import pvcImg from '../assets/Fabrics/PVC-Fabrics-1.webp';
+import polypropyleneImg from '../assets/Fabrics/Polypropylene-Fabrics-1.webp';
+import polyCottonImg from '../assets/Fabrics/Poly-Cotton-1.webp';
+import cottonLinenImg from '../assets/Fabrics/Cotton-Linen-Fabric-1.webp';
+import nylonSpandexImg from '../assets/Fabrics/Nylon-Spandex-Fabric-1.webp';
+import hempCottonImg from '../assets/Fabrics/Hemp-Cotton-Fabric-1.webp';
 
 
 export const FabricsData = [

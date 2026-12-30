@@ -1,0 +1,10 @@
+/* Five baby clothes on a line, moving a little in the wind */
+.line { position: relative; container-type: inline-size; aspect-ratio: 100 / 43; }
+.line svg { position: absolute; left: 0; top: 0; width: 100%; height: 13cqw; overflow: visible; }
+.line .peg { position: absolute; top: calc(1.7cqw + var(--drop) * 5.4cqw); left: calc(var(--i) * 20% + .6%); width: 18.8%; }
+.line .sway { transform-origin: 50% 0; animation: sway calc(4.2s + var(--i) * .5s) ease-in-out calc(var(--i) * -1.3s) infinite alternate; }
+.line .sway i { display: block; width: 1.5cqw; height: 5cqw; margin: -1.6cqw auto -2.2cqw; border-radius: .4cqw; background: linear-gradient(90deg, #b98a57, #e0bb8a 45%, #a87746); position: relative; z-index: 2; }
+.line .sway img { width: 100%; filter: drop-shadow(0 14px 12px #2b2d2a30); }
+@keyframes sway { from { transform: rotate(-3.4deg); } to { transform: rotate(3.4deg); } }
+
+@media (prefers-reduced-motion: reduce) { .line .sway { animation: none; } }

@@ -1,73 +1,63 @@
-import img1 from '../assets/Fruits/pomegranate.jpg';
-import img2 from '../assets/Fruits/black_grapes.jpg';
-import img3 from '../assets/Fruits/green_grapes.jpg';
-import img4 from '../assets/Fruits/banana.jpg';
-import img5 from '../assets/Fruits/lemon.jpg';
-import img6 from '../assets/Fruits/mango.png';
-import img7 from '../assets/Fruits/hatkora.jpg';
 
-// import video1 from '../assets/Fruits/pomegranate_v2.mp4';
-import video21 from '../assets/Fruits/black_grapes_v1.mp4';
-import video22 from '../assets/Fruits/black_grapes_v2.mp4';
-import video3 from '../assets/Fruits/green_grapes_v2.mp4';
-// import video4 from '../assets/Fruits/banana.mp4';
-import video51 from '../assets/Fruits/lemon_v1.mp4';
-// import video52 from '../assets/Fruits/lemon_v2.mp4';
-// import video61 from '../assets/Fruits/mango_v1.mp4';
-// import video62 from '../assets/Fruits/mango_v2.mp4';
-import video7 from '../assets/Fruits/hatkora_v1.mp4';
+
+import photo_hatkora from '../assets/photos/hatkora.webp';
+import photo_pomegranate from '../assets/photos/pomegranate.webp';
+import photo_black_grapes from '../assets/photos/black-grapes.webp';
+import photo_grapes from '../assets/photos/grapes.webp';
+import photo_banana from '../assets/photos/banana.webp';
+import photo_lemon from '../assets/photos/lemon.webp';
+import photo_mango from '../assets/photos/mango.webp';
+
 
 export const FruitsData = [
     {
         name: "Hatkora",
-        image: img7,
+        image: photo_hatkora,
         category: "Fruits",
-        description: "Pure, Natural, and Flavorful"
+        description: "Wild citrus fruit"
     },
     {
         name: "Pomegranate",
-        image: img1,
+        image: photo_pomegranate,
         category: "Fruits",
-        description: "Pure, Natural, and Flavorful"
+        description: "Fresh fruit"
     },
     {
         name: "Black Grapes",
-        image: img2,
+        image: photo_black_grapes,
         category: "Fruits",
-        description: "Pure, Natural, and Flavorful"
+        description: "Fresh table grapes"
     },
     {
         name: "Grapes",
-        image: img3,
+        image: photo_grapes,
         category: "Fruits",
-        description: "Pure, Natural, and Flavorful"
+        description: "Fresh green table grapes"
     },
     {
         name: "Banana",
-        image: img4,
+        image: photo_banana,
         category: "Fruits",
-        description: "Pure, Natural, and Flavorful"
+        description: "Fresh fruit"
     },
     {
         name: "Lemon",
-        image: img5,
+        image: photo_lemon,
         category: "Fruits",
-        description: "Pure, Natural, and Flavorful"
+        description: "Fresh fruit"
     },
     {
         name: "Mango",
-        image: img6,
+        image: photo_mango,
         category: "Fruits",
-        description: "Pure, Natural, and Flavorful"
+        description: "Fresh fruit"
     }   
 ]
 
 export const FruitsDetailedData = [
     {
         "name": "Hatkora",
-        "img": img7,  
-        "videoLabel": "Watch How It's Made",              
-        "video": [video7],
+        "img": photo_hatkora,  
         "mainHeadings": ["HATKORA"],
         "subHeadings": ["PREMIUM", "ORGANIC", "PURE"],
         "productTitle": "Premium Hatkora (Citrus Macroptera)",
@@ -148,9 +138,7 @@ export const FruitsDetailedData = [
     },
     {
         "name": "Pomegranate",
-        "img": img1,   
-        // "videoLabel": "Watch How It's Made",
-        // "video": [video1],
+        "img": photo_pomegranate,   
         "mainHeadings": ["POMEGRANATE"],
         "subHeadings": ["PREMIUM", "ORGANIC", "PURE"],
         "productTitle": "Premium Pomegranate",
@@ -231,9 +219,7 @@ export const FruitsDetailedData = [
     },
     {
         "name": "Black Grapes",
-        "img": img2,   
-        "videoLabel": "Watch How It's Made",
-        "video": [video21, video22],
+        "img": photo_black_grapes,   
         "mainHeadings": ["BLACK GRAPES"],
         "subHeadings": ["PREMIUM", "ORGANIC", "PURE"],
         "productTitle": "Premium Black Grapes",
@@ -314,9 +300,7 @@ export const FruitsDetailedData = [
     },
     {
         "name": "Grapes",
-        "img": img3,  
-        "videoLabel": "Watch How It's Made",
-        "video": [video3],
+        "img": photo_grapes,  
         "mainHeadings": ["GRAPES"],
         "subHeadings": ["PREMIUM", "ORGANIC", "PURE"],
         "productTitle": "Premium Grapes",
@@ -397,9 +381,7 @@ export const FruitsDetailedData = [
     },
     {
         "name": "Banana",
-        "img": img4,
-        // "videoLabel": "Watch How It's Made",
-        // "video": [video4],
+        "img": photo_banana,
         "mainHeadings": ["BANANA"],
         "subHeadings": ["PREMIUM", "ORGANIC", "PURE"],
         "productTitle": "Premium Banana",
@@ -480,9 +462,7 @@ export const FruitsDetailedData = [
     },
     {
         "name": "Lemon",
-        "img": img5,     
-        "videoLabel": "Watch How It's Made",
-        "video": [video51],
+        "img": photo_lemon,     
         "mainHeadings": ["LEMON"],
         "subHeadings": ["PREMIUM", "ORGANIC", "PURE"],
         "productTitle": "Premium Lemon",
@@ -563,9 +543,7 @@ export const FruitsDetailedData = [
     },
     {
         "name": "Mango",
-        "img": img6, 
-        // "videoLabel": "Watch How It's Made",
-        // "video": [video61, video62],               
+        "img": photo_mango, 
         "mainHeadings": ["MANGO"],
         "subHeadings": ["PREMIUM", "ORGANIC", "PURE"],
         "productTitle": "Premium Mango",

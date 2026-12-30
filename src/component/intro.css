@@ -1,0 +1,11 @@
+/* The film lies under the page. While it runs, the page is cut to the doorway of the container. */
+.intro { position: fixed; inset: 0; z-index: 1; background: #7d9db1; }
+.intro video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intro-keys { position: fixed; z-index: 1300; left: 18px; bottom: 18px; display: flex; gap: 10px; transition: opacity .3s; }
+.intro-keys button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 99px; background: #fff6e4; color: #21130c; font-weight: 600; box-shadow: 0 6px 18px #0004; }
+.intro-keys button:hover { background: #ffc02e; }
+
+/* Only the first screen is drawn, and it moves with the doors of the container. */
+.intro-on, .intro-on body { overflow: hidden; }
+.intro-on #root { position: relative; z-index: 2; transform-origin: 0 0; will-change: transform, clip-path; }
+.intro-on footer, .intro-on main > :not(:first-child) { visibility: hidden; }

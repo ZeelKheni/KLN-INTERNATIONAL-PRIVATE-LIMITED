@@ -1,28 +1,22 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
+import { ScrollTrigger, scrollTo } from '@/lib/scroll';
 
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+    const { pathname, hash } = useLocation();
 
-  useEffect(() => {
-    if (hash) {
-      // If there's a hash, find the element and scroll to it
-      const element = document.querySelector(hash);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-        return;
-      }
-    }
-    
-    // If no hash or element not found, scroll to top
-    window.scrollTo({
-      top: 0,
-      left: 0,
-      behavior: 'instant'
-    });
-  }, [pathname, hash]);
+    useEffect(() => {
+        const anchor = hash && document.getElementById(hash.slice(1));
+        if (!anchor) { scrollTo(0, { immediate: true, force: true }); }
+        const t = setTimeout(() => {
+            ScrollTrigger.refresh();
+            const el = hash && document.getElementById(hash.slice(1));
+            if (el) scrollTo(el, { offset: -100 });
+        }, 350);
+        return () => clearTimeout(t);
+    }, [pathname, hash]);
 
-  return null;
+    return null;
 };
 
-export default ScrollToTop; 
+export default ScrollToTop;

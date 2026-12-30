@@ -3,7 +3,7 @@ import { useState, useCallback, memo, useEffect, useRef } from 'react';
 import Make3d from '../assets/Partners/Make3d.png';
 import LS from '../assets/Partners/LS.png';
 import FourDots from '../assets/Partners/FourDots.webp';
-import KrishnaFashion from '../assets/Partners/KrishnaFashion.png';
+import KrishnaFashion from '../assets/Partners/KrishnaFashion.webp';
 
 const manufacturingPartners = [
     {

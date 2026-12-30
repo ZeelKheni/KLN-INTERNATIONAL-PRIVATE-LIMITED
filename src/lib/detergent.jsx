@@ -13,21 +13,21 @@ import {
     Zap
 } from 'lucide-react';
 
-import lsSmartWashBioEnzymeDetergentPowder from '../assets/Detergent/ls_smart_wash_bio_enzyme_detergent_powder.jpg';
-import lsMaticWashBioEnzymeDetergentPowder from '../assets/Detergent/ls_matic_wash_bio_enzyme_detergent_powder.jpg';
-import lsActiveWashBioEnzymeDetergentPowder from '../assets/Detergent/ls_active_wash_bio_enzyme_detergent_powder.jpg';
-import lsDrumCleaner from '../assets/Detergent/ls_drum_cleaner.jpg';
-import lsLiquidDishWash from '../assets/Detergent/ls_liquid_dish_wash.jpg';
-import lsVeggiesAndFruitWash from '../assets/Detergent/ls_veggies_and_fruit_wash.jpg';
-import lsDrainCleaner from '../assets/Detergent/ls_drain_cleaner.jpg';
-import whiteBleachPowder from '../assets/Detergent/whiteBleachPowder.jpg';
-import smartWashBioEnzymeDetergent from '../assets/Detergent/smartWashBioEnzymeDetergent.jpg';
-import maticBioEnzymeDetergent from '../assets/Detergent/maticBioEnzymeDetergent.jpg';
-import activeRegularWashDetergent from '../assets/Detergent/activeRegularWashDetergent.jpg';
-import germicidalBleach from '../assets/Detergent/germicidalBleach.jpg';
-import chlorineBleachFabricWhitener from '../assets/Detergent/chlorineBleachFabricWhitener.jpg';
+import lsSmartWashBioEnzymeDetergentPowder from '../assets/Detergent/ls_smart_wash_bio_enzyme_detergent_powder.webp';
+import lsMaticWashBioEnzymeDetergentPowder from '../assets/Detergent/ls_matic_wash_bio_enzyme_detergent_powder.webp';
+import lsActiveWashBioEnzymeDetergentPowder from '../assets/Detergent/ls_active_wash_bio_enzyme_detergent_powder.webp';
+import lsDrumCleaner from '../assets/Detergent/ls_drum_cleaner.webp';
+import lsLiquidDishWash from '../assets/Detergent/ls_liquid_dish_wash.webp';
+import lsVeggiesAndFruitWash from '../assets/Detergent/ls_veggies_and_fruit_wash.webp';
+import lsDrainCleaner from '../assets/Detergent/ls_drain_cleaner.webp';
+import whiteBleachPowder from '../assets/Detergent/whiteBleachPowder.webp';
+import smartWashBioEnzymeDetergent from '../assets/Detergent/smartWashBioEnzymeDetergent.webp';
+import maticBioEnzymeDetergent from '../assets/Detergent/maticBioEnzymeDetergent.webp';
+import activeRegularWashDetergent from '../assets/Detergent/activeRegularWashDetergent.webp';
+import germicidalBleach from '../assets/Detergent/germicidalBleach.webp';
+import chlorineBleachFabricWhitener from '../assets/Detergent/chlorineBleachFabricWhitener.webp';
 
-import img7 from '../assets/Detergent/ls_drain_cleaner.jpg';
+import img7 from '../assets/Detergent/ls_drain_cleaner.webp';
 
 export const DetergentBleachData = [
     {
