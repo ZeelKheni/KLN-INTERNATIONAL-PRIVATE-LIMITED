@@ -17,7 +17,7 @@ const food = [...SpicesData, ...FruitsData, ...RiceData, ...CoconutData];
 const other = [...FabricsData, ...DetergentBleachData, ...PrinterScannerData];
 const OTHER = 'Other goods';
 const categories = ['All', 'Spices', 'Seeds & Groundnuts', 'Fruits', 'Rice', 'Coconut'];
-const BOWL = { All: 'Chilli Powder', Spices: 'Turmeric Powder', 'Seeds & Groundnuts': 'Groundnut in Shell', Rice: 'Golden Sella', Fruits: 'Ripe Banana Powder', Coconut: 'Green Cardamom', [OTHER]: 'Cumin Seeds' };
+const BOWL = { All: 'Chilli Powder', Spices: 'Turmeric Powder', 'Seeds & Groundnuts': 'Groundnut in Shell', Rice: 'Golden Sella', Fruits: 'Fruits', Coconut: 'Coconut', [OTHER]: 'Other goods' };
 
 const pathFor = (category) => {
     if (category === 'Detergent' || category === 'Bleach') return 'detergent-bleach';

@@ -46,6 +46,10 @@ export const worlds = {
     Mango: W('#ff9f2e', '#6a2200', '#4a1800'),
     'Mature Coconut (Brown Coconut)': W('#4a2c1a', '#f7e6cf', '#fff3e4'),
     'Tender Coconut (Green Coconut)': W('#cde9c0', '#1e5a2b', '#17421f'),
+    // tops of the category pages
+    Coconut: W('#cde9c0', '#1e5a2b', '#17421f', 'coconut', piece('coconut-p0', 'coconut-p1')),
+    Fruits: W('#ffd9c2', '#8c1f33', '#4a1420', 'fruits', piece('fruits-p0', 'fruits-p1', 'fruits-p2')),
+    'Other goods': W('#0b5f91', '#fff3d6', '#eaf6ff', 'other-goods'),
 };
 
 export const photoThumb = (slug) => thumbs[`../assets/thumbs/${slug}.webp`];

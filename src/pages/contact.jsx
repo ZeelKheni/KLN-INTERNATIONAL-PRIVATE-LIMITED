@@ -11,7 +11,7 @@ import { worldOf, worlds } from '@/lib/worlds';
 import { company, mailLink, whatsappLink } from '@/lib/company';
 
 const field = 'w-full px-5 py-3.5 text-lg border-2 border-[#e9d3a6] rounded-2xl bg-white focus:outline-none focus:border-[#6b1532] transition-colors';
-const names = Object.keys(worlds);
+const names = Object.keys(worlds).filter((n) => !['Fruits', 'Other goods'].includes(n));
 
 // The site has no server. The form writes the message in the visitor's own email or WhatsApp,
 // so an enquiry cannot get lost.
