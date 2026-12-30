@@ -1,1 +1,0 @@
-import{j as t}from"./index-DdkeHYIK.js";import{L as o}from"./index.es-DSb9vfhe.js";import{l as a}from"./loading-animation-CHJpsTtk.js";const e=()=>t.jsx(o,{animationData:a,loop:!0,autoplay:!0,"aria-hidden":"true"});export{e as default};
